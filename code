@@ -1,201 +1,187 @@
 <!DOCTYPE html>
 <html>
 <head>
-  <title>Rock Paper Scissors</title>
-  <!-- Retro arcade fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
-  <style>
-    body {
-      font-family: 'Press Start 2P', cursive;
-      text-align: center;
-      margin: 0;
-      padding: 60px;
-      background-color: #000; /* fondo negro sólido */
-      color: #e0e0e0;
-    }
+<title>Rock Paper Scissors</title>
+ <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+<style>
+body {
+font-family: 'Press Start 2P', cursive;
+text-align: center;
+margin: 0;
+padding: 60px;
+background-color: #000;
+color: #e0e0e0;
+}
 
-    .container {
-      margin: auto;
-      width: 80%;
-      padding: 40px;
-      border-radius: 20px;
-      background: #111;
-      border: 4px solid #00ffff;
-      box-shadow: 
-        0 0 15px #ff00ff,
-        0 0 30px #00ff00,
-        0 0 45px #ff6600,
-        0 0 60px #ffff00;
-    }
+.container {
+margin: auto;
+width: 80%;
+padding: 40px;
+border-radius: 20px;
+background: #111;
+border: 4px solid #00ffff;
+box-shadow: 
+0 0 15px #ff00ff,
+0 0 30px #00ff00,
+0 0 45px #ff6600,
+0 0 60px #ffff00;
+}
 
-    h1 {
-      font-size: 28px;
-      color: #ff00ff;
-      text-shadow: 0 0 10px #ff00ff, 0 0 20px #ff00ff;
-      margin-bottom: 40px;
-      animation: glow 2s infinite alternate;
-    }
+h1 {
+font-size: 28px;
+color: #ff00ff;
+text-shadow: 0 0 10px #ff00ff, 0 0 20px #ff00ff;
+margin-bottom: 40px;
+animation: glow 2s infinite alternate;
+}
 
-    @keyframes glow {
-      from { text-shadow: 0 0 10px #ff00ff; }
-      to { text-shadow: 0 0 20px #ff00ff, 0 0 40px #ff00ff; }
-    }
+ @keyframes glow {
+ from { text-shadow: 0 0 10px #ff00ff; }
+ to { text-shadow: 0 0 20px #ff00ff, 0 0 40px #ff00ff; }
+}
 
-    #scoreboard {
-      font-family: 'VT323', monospace;
-      margin-bottom: 40px;
-      font-size: 22px;
-      font-weight: bold;
-      background: #000;
-      padding: 10px;
-      border: 2px solid #00ffff;
-      display: inline-block;
-    }
+#scoreboard {
+font-family: 'VT323', monospace;
+margin-bottom: 40px;
+font-size: 22px;
+font-weight: bold;
+background: #000;
+padding: 10px;
+border: 2px solid #00ffff;
+display: inline-block;
+}
+.wins { color: #00ff00; text-shadow: 0 0 10px #00ff00; }
+.losses { color: #ff6600; text-shadow: 0 0 10px #ff6600; }
+.draws { color: #ffff00; text-shadow: 0 0 10px #ffff00; }
 
-    .wins { color: #00ff00; text-shadow: 0 0 10px #00ff00; }
-    .losses { color: #ff6600; text-shadow: 0 0 10px #ff6600; }
-    .draws { color: #ffff00; text-shadow: 0 0 10px #ffff00; }
+.buttons {
+margin-bottom: 50px;
+}
 
-    .buttons {
-      margin-bottom: 50px;
-    }
+button {
+background-color: #000;
+border: 3px solid;
+padding: 20px 50px;
+margin: 20px;
+font-size: 16px;
+border-radius: 5px;
+cursor: pointer;
+transition: all 0.3s ease;
+text-transform: uppercase;
+letter-spacing: 2px;
+font-family: 'Press Start 2P', cursive;
+}
 
-    button {
-      background-color: #000;
-      border: 3px solid;
-      padding: 20px 50px;
-      margin: 20px;
-      font-size: 16px;
-      border-radius: 5px;
-      cursor: pointer;
-      transition: all 0.3s ease;
-      text-transform: uppercase;
-      letter-spacing: 2px;
-      font-family: 'Press Start 2P', cursive;
-    }
+#btnRock { border-color: #ffff00; color: #ffff00; }
+#btnPaper { border-color: #ff6600; color: #ff6600; }
+#btnScissors { border-color: #00ff00; color: #00ff00; }
 
-    #btnRock { border-color: #ffff00; color: #ffff00; }
-    #btnPaper { border-color: #ff6600; color: #ff6600; }
-    #btnScissors { border-color: #00ff00; color: #00ff00; }
+button:hover {
+background-color: currentColor;
+color: #000;
+box-shadow: 0 0 20px currentColor, 0 0 40px currentColor;
+transform: scale(1.1);
+}
 
-    button:hover {
-      background-color: currentColor;
-      color: #000;
-      box-shadow: 0 0 20px currentColor, 0 0 40px currentColor;
-      transform: scale(1.1);
-    }
+#result {
+margin: 40px auto;
+width: 70%;
+font-size: 18px;
+font-weight: bold;
+background: #000;
+padding: 30px;
+border-radius: 12px;
+border: 3px solid #ff00ff;
+color: #ff00ff;
+text-shadow: 0 0 10px #ff00ff, 0 0 20px #ff00ff;
+display: none;
+}
 
-    #result {
-      margin: 40px auto;
-      width: 70%;
-      font-size: 18px;
-      font-weight: bold;
-      background: #000;
-      padding: 30px;
-      border-radius: 12px;
-      border: 3px solid #ff00ff;
-      color: #ff00ff;
-      text-shadow: 0 0 10px #ff00ff, 0 0 20px #ff00ff;
-      display: none;
-    }
+#rematch {
+margin-top: 40px;
+background-color: #000;
+border: 3px solid #00ffff;
+ color: #00ffff;
+padding: 15px 40px;
+font-size: 16px;
+border-radius: 5px;
+cursor: pointer;
+transition: all 0.3s ease;
+font-family: 'Press Start 2P', cursive;
+display: none;
+}
 
-    #rematch {
-      margin-top: 40px;
-      background-color: #000;
-      border: 3px solid #00ffff;
-      color: #00ffff;
-      padding: 15px 40px;
-      font-size: 16px;
-      border-radius: 5px;
-      cursor: pointer;
-      transition: all 0.3s ease;
-      font-family: 'Press Start 2P', cursive;
-      display: none;
-    }
+#rematch:hover {
+background-color: #00ffff;
+color: #000;
+box-shadow: 0 0 20px #00ffff, 0 0 40px #00ffff;
+}
 
-    #rematch:hover {
-      background-color: #00ffff;
-      color: #000;
-      box-shadow: 0 0 20px #00ffff, 0 0 40px #00ffff;
-    }
-  </style>
+</style>
 </head>
 <body>
-  <div class="container">
-    <h1>Rock Paper Scissors</h1>
+<div class="container">
+<h1>Rock Paper Scissors</h1>
+<div id="scoreboard">
+<span class="wins">Wins: 0</span> |
+<span class="losses">Losses: 0</span> |
+<span class="draws">Draws: 0</span>
+</div>
+<div class="buttons" id="buttons">
+<button id="btnRock" onclick="play('rock')">Rock</button>
+<button id="btnPaper" onclick="play('paper')">Paper</button>
+<button id="btnScissors" onclick="play('scissors')">Scissors</button>
+</div>
+<div id="result"></div>
+<button id="rematch" onclick="rematch()">Rematch</button>
+</div>
 
-    <!-- Scoreboard -->
-    <div id="scoreboard">
-      <span class="wins">Wins: 0</span> | 
-      <span class="losses">Losses: 0</span> | 
-      <span class="draws">Draws: 0</span>
-    </div>
+<script>
+const options = ["rock", "paper", "scissors"];
+ let gameActive = true;
+let wins = 0, losses = 0, draws = 0;
 
-    <!-- Game buttons -->
-    <div class="buttons" id="buttons">
-      <button id="btnRock" onclick="play('rock')">Rock</button>
-      <button id="btnPaper" onclick="play('paper')">Paper</button>
-      <button id="btnScissors" onclick="play('scissors')">Scissors</button>
-    </div>
+function play(playerChoice) {
+if (!gameActive) return;
+let computerChoice = options[Math.floor(Math.random() * 3)];
+let message = "You chose: " + playerChoice +
+" | Computer chose: " + computerChoice + "<br><br>";
+if (playerChoice === computerChoice) {
+message += "Result: Draw!";
+draws++;
+} else if (
+(playerChoice === "rock" && computerChoice === "scissors") ||
+(playerChoice === "paper" && computerChoice === "rock") ||
+(playerChoice === "scissors" && computerChoice === "paper")
+) {
+message += "Result: You Win!";
+wins++;
+} else {
+message += "Result: You Lose!";
+losses++;
+}
 
-    <!-- Result -->
-    <div id="result"></div>
+document.getElementById("result").innerHTML = message;
+document.getElementById("result").style.display = "block";
+document.getElementById("scoreboard").style.display = "none";
+document.getElementById("buttons").style.display = "none";
+document.getElementById("rematch").style.display = "inline-block";
+gameActive = false;
+}
 
-    <!-- Rematch button -->
-    <button id="rematch" onclick="rematch()">Rematch</button>
-  </div>
-
-  <script>
-    const options = ["rock", "paper", "scissors"];
-    let gameActive = true;
-    let wins = 0, losses = 0, draws = 0;
-
-    function play(playerChoice) {
-      if (!gameActive) return;
-
-      let computerChoice = options[Math.floor(Math.random() * 3)];
-      let message = "You chose: " + playerChoice +
-                    " | Computer chose: " + computerChoice + "<br><br>";
-
-      if (playerChoice === computerChoice) {
-        message += "Result: Draw!";
-        draws++;
-      } else if (
-        (playerChoice === "rock" && computerChoice === "scissors") ||
-        (playerChoice === "paper" && computerChoice === "rock") ||
-        (playerChoice === "scissors" && computerChoice === "paper")
-      ) {
-        message += "Result: You Win!";
-        wins++;
-      } else {
-        message += "Result: You Lose!";
-        losses++;
-      }
-
-      document.getElementById("result").innerHTML = message;
-      document.getElementById("result").style.display = "block";
-
-      document.getElementById("scoreboard").style.display = "none";
-      document.getElementById("buttons").style.display = "none";
-      document.getElementById("rematch").style.display = "inline-block";
-
-      gameActive = false;
-    }
-
-    function rematch() {
-      document.getElementById("result").style.display = "none";
-      document.getElementById("result").innerHTML = "";
-      document.getElementById("rematch").style.display = "none";
-
-      document.getElementById("scoreboard").innerHTML =
-        "<span class='wins'>Wins: " + wins + "</span> | " +
-        "<span class='losses'>Losses: " + losses + "</span> | " +
-        "<span class='draws'>Draws: " + draws + "</span>";
-      document.getElementById("scoreboard").style.display = "block";
-      document.getElementById("buttons").style.display = "block";
-
-      gameActive = true;
-    }
-  </script>
+function rematch() {
+document.getElementById("result").style.display = "none";
+document.getElementById("result").innerHTML = "";
+document.getElementById("rematch").style.display = "none";
+document.getElementById("scoreboard").innerHTML =
+ "<span class='wins'>Wins: " + wins + "</span> | " +
+ "<span class='losses'>Losses: " + losses + "</span> | " +
+ "<span class='draws'>Draws: " + draws + "</span>";
+ document.getElementById("scoreboard").style.display = "block";
+ document.getElementById("buttons").style.display = "block";
+gameActive = true;
+}
+</script>
 </body>
 </html>
+
